@@ -84,9 +84,21 @@
     @keyframes kataIn { from { opacity: 0; transform: translateY(.4em); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
     .geser::-webkit-scrollbar { display: none; } .geser { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .mengambang { animation: ambang 6s ease-in-out infinite; } @keyframes ambang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    .masonry { columns: 2; column-gap: .75rem; } .masonry > * { break-inside: avoid; margin-bottom: .75rem; }
-    @media (min-width: 768px) { .masonry { columns: 3; column-gap: 1rem; } .masonry > * { margin-bottom: 1rem; } }
-    @media (min-width: 1280px) { .masonry { columns: 4; } }
+    /* Galeri: bingkai seragam, foto pertama sebagai sorotan */
+    .galeri-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: .625rem; }
+    .galeri-item { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: .9rem; background: #E1ECDA; }
+    .galeri-item img, .galeri-item .muat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transition: transform .5s ease; }
+    .galeri-item:hover img { transform: scale(1.04); }
+    .galeri-item.utama { grid-column: span 2; }
+    .galeri-ket { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .65rem .55rem; text-align: left; color: #fff; font-size: .72rem; font-weight: 700; line-height: 1.35; background: linear-gradient(to top, rgba(8, 28, 16, .85), transparent); }
+    @media (min-width: 768px) {
+      .galeri-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+      .galeri-item { border-radius: 1.1rem; }
+      .galeri-item.utama { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+      .galeri-item.utama .galeri-ket { padding: 3rem 1.25rem 1rem; font-size: 1.05rem; }
+      .galeri-ket { font-size: .85rem; }
+    }
+    @media (min-width: 1024px) { .galeri-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .kilau { position: relative; overflow: hidden; } .kilau::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); transform: translateX(-120%); animation: kilau 3.6s ease-in-out infinite; }
     @keyframes kilau { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
     .muat { background: linear-gradient(90deg, #E1ECDA 0%, #F1F6EE 50%, #E1ECDA 100%); background-size: 200% 100%; animation: muat 1.4s linear infinite; } @keyframes muat { to { background-position: -200% 0; } }
@@ -406,19 +418,19 @@
           <template x-for="a in albumList()" :key="a"><button type="button" @click="album = a" class="chip" :class="album === a ? 'chip-on' : 'chip-off'" x-text="a"></button></template>
         </div>
       </div>
-      <div class="masonry mt-8">
-        <template x-for="(f, i) in galeriF()" :key="'g' + (f.id || i)">
-          <button type="button" @click="bukaFoto(i)" class="group relative block w-full overflow-hidden rounded-2xl bg-padi-100" :aria-label="f.ket || 'Lihat foto ' + (i + 1)">
+      <div class="galeri-grid mt-8">
+        <template x-for="(f, i) in galeriTampil()" :key="'g' + (f.id || i)">
+          <button type="button" @click="bukaFoto(i)" class="galeri-item" :class="i === 0 && galeriF().length >= 5 && 'utama'" :aria-label="ketFoto(f) || 'Lihat foto ' + (i + 1)">
             <template x-if="f.url || !f.privat">
-              <img :src="srcFoto(f, 800)" :srcset="srcsetFoto(f)" sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" :alt="f.ket || 'Kegiatan santri Darul Fallah'" loading="lazy" decoding="async" class="block w-full transition duration-700 group-hover:scale-105" style="min-height:120px">
+              <img :src="srcFoto(f, 800)" :srcset="srcsetFoto(f)" :sizes="i === 0 ? '(min-width:768px) 66vw, 100vw' : '(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw'" :alt="ketFoto(f) || 'Kegiatan santri Darul Fallah'" loading="lazy" decoding="async">
             </template>
-            <template x-if="!f.url && f.privat"><span class="muat block aspect-[4/3] w-full"></span></template>
-            <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100"></span>
-            <span x-show="f.ket" class="absolute inset-x-0 bottom-0 p-3 text-left text-xs font-semibold text-white drop-shadow sm:text-sm" x-text="f.ket"></span>
-            <span x-show="f.album" class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur" x-text="f.album"></span>
-            <span class="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/85 text-padi-800 opacity-0 transition group-hover:opacity-100"><i class="fa-solid fa-expand text-xs"></i></span>
+            <template x-if="!f.url && f.privat"><span class="muat"></span></template>
+            <span x-show="ketFoto(f)" class="galeri-ket" x-text="ketFoto(f)"></span>
           </button>
         </template>
+      </div>
+      <div x-show="galeriF().length > 9" class="mt-6 text-center" style="display:none">
+        <button type="button" @click="galeriPenuh = !galeriPenuh; if (!galeriPenuh) document.getElementById('galeri').scrollIntoView()" class="btn btn-garis" :aria-expanded="galeriPenuh" x-text="galeriPenuh ? 'Tampilkan lebih sedikit' : 'Lihat semua foto (' + galeriF().length + ')'"></button>
       </div>
     </section>
 
@@ -582,8 +594,8 @@
     <div class="relative flex flex-1 items-center justify-center overflow-hidden px-2 sm:px-16" @click.self="lihat = -1" @touchstart.passive="sentuh($event)" @touchend="lepas($event)">
       <template x-if="lihat > -1 && fotoLihat()">
         <figure class="flex max-h-full flex-col items-center">
-          <img :src="srcFoto(fotoLihat(), 1600)" :alt="fotoLihat().ket || 'Foto kegiatan'" class="max-h-[74svh] w-auto max-w-full select-none rounded-xl object-contain" draggable="false">
-          <figcaption x-show="fotoLihat().ket" class="mt-3 max-w-2xl px-4 text-center text-sm text-white/85" x-text="fotoLihat().ket"></figcaption>
+          <img :src="srcFoto(fotoLihat(), 1600)" :alt="ketFoto(fotoLihat()) || 'Foto kegiatan'" class="max-h-[74svh] w-auto max-w-full select-none rounded-xl object-contain" draggable="false">
+          <figcaption x-show="ketFoto(fotoLihat())" class="mt-3 max-w-2xl px-4 text-center text-sm text-white/85" x-text="ketFoto(fotoLihat())"></figcaption>
         </figure>
       </template>
       <button type="button" x-show="galeriF().length > 1" @click="fotoGeser(-1)" class="absolute left-3 hidden h-12 w-12 place-items-center rounded-full bg-white/15 text-white hover:bg-white/25 sm:grid" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
@@ -654,7 +666,7 @@
         urlHalaman: D.psbUrl + '?lp=' + encodeURIComponent(KODE),
         hero: D.foto.filter(f => f.hero), galeri: D.foto,
         slide: 0, sekarang: Date.now(), nav: false, menuBuka: false,
-        album: '', lihat: -1, sentuhX: 0,
+        album: '', lihat: -1, sentuhX: 0, galeriPenuh: false,
         putar: '', vidIdx: 0, reel: '',
         jedaTesti: false, faqCari: '', faqBuka: (D.faq[0] || {}).t || '',
         kat: '', gel: 0, totalTampil: 0, sudahBiaya: false,
@@ -679,7 +691,7 @@
           gulir();
           this.$watch('kat', () => this.animasiTotal());
           this.$watch('gel', () => this.animasiTotal());
-          this.$watch('album', () => { this.lihat = -1; });
+          this.$watch('album', () => { this.lihat = -1; this.galeriPenuh = false; });
           this.$watch('lihat', v => { document.body.style.overflow = v > -1 || this.reel ? 'hidden' : ''; });
           this.$watch('reel', v => { document.body.style.overflow = v || this.lihat > -1 ? 'hidden' : ''; });
           this.$watch('art', v => { document.body.style.overflow = v || this.reel || this.lihat > -1 ? 'hidden' : ''; });
@@ -713,10 +725,16 @@
 
         // ---------- Foto ----------
         srcFoto(f, w) { return f.privat ? f.url : CDN + f.id + '=w' + w; },
-        srcsetFoto(f) { return f.privat ? '' : [400, 800, 1200].map(w => CDN + f.id + '=w' + w + ' ' + w + 'w').join(', '); },
+        srcsetFoto(f) { return f.privat ? '' : [400, 800, 1200, 1600].map(w => CDN + f.id + '=w' + w + ' ' + w + 'w').join(', '); },
         albumList() { return [...new Set(this.galeri.map(f => f.album).filter(Boolean))]; },
         galeriF() { return this.album ? this.galeri.filter(f => f.album === this.album) : this.galeri; },
         fotoLihat() { return this.galeriF()[this.lihat]; },
+        galeriTampil() { return this.galeriPenuh ? this.galeriF() : this.galeriF().slice(0, 9); },
+        // Keterangan berupa nama file kamera/WhatsApp tidak ditampilkan
+        ketFoto(f) {
+          const k = String((f && f.ket) || '').trim();
+          return /^((IMG|DSC|DSCN|VID|PXL|MVIMG|Screenshot)[\s_-]*\d|WhatsApp[\s_-]+(Image|Video)|\d{6,})/i.test(k) ? '' : k;
+        },
         bukaFoto(i) { this.lihat = i; },
         fotoGeser(n) { const L = this.galeriF().length; if (L) this.lihat = (this.lihat + n + L) % L; },
         sentuh(e) { this.sentuhX = e.changedTouches[0].clientX; },
