@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10331F">
+  <title>PSB 2027/2028 - Pesantren Pertanian Darul Fallah</title>
+  <meta name="description" content="Penerimaan Santri Baru Pesantren Pertanian Darul Fallah, Ciampea, Bogor. Daftar online dari HP.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PSB 2027/2028 - Pesantren Pertanian Darul Fallah">
+  <meta property="og:description" content="Penerimaan Santri Baru. Daftar online dari HP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            padi: { 50: '#F1F6EE', 100: '#E1ECDA', 200: '#C3D9B5', 300: '#9FC38A', 500: '#3E8A55', 600: '#2B6E42', 700: '#1F5E3B', 800: '#184A2F', 900: '#10331F' },
+            tunas: '#8DBF4A', gabah: '#E2B13C', ink: '#17301F'
+          },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          screens: { '3xl': '1800px' }
+        }
+      }
+    };
+  </script>
+  <script>
+    // ===== PENGATURAN =====
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyS9xx8QRfZNGubsqsU2NFB735y4mP0o8tXz67o9-sowdedjT0Dx4rtMPNHKUjpbLsobQ/exec';
+    const META_PIXEL_ID = '1158731133309028';
+
+    // Meta Pixel (hanya berjalan di github.io)
+    if (location.hostname.endsWith('github.io')) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', META_PIXEL_ID);
+      fbq('track', 'PageView');
+    }
+  </script>
+  <style>
+    html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; scroll-padding-top: 84px; }
+    html, body { overflow-x: clip; }
+    body { background: #F3F6F1; }
+    :focus-visible { outline: 2px solid #E2B13C; outline-offset: 3px; }
+    h1, h2, h3, .display { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -0.025em; }
+    h1, h2 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+    @media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+    @media (min-width: 1024px) { .wrap { padding-inline: 2rem; } }
+    @media (min-width: 1800px) { .wrap { max-width: 96rem; } html { font-size: 17px; } }
+    .judul-besar { font-size: clamp(2.35rem, 1.4rem + 4.6vw, 4.9rem); line-height: 1.01; }
+    .judul-bagian { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); line-height: 1.08; }
+    .terrace { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60' viewBox='0 0 600 60'%3E%3Cg fill='none' stroke='%23A9D27A' stroke-width='1.5'%3E%3Cpath d='M0 30 Q150 6 300 30 T600 30' stroke-opacity='.38'/%3E%3Cpath d='M0 46 Q150 22 300 46 T600 46' stroke-opacity='.18'/%3E%3C/g%3E%3C/svg%3E"); background-size: 600px 60px; }
+    .card { background: #fff; border: 1px solid #E1ECDA; border-radius: 1.5rem; box-shadow: 0 1px 0 rgba(16, 51, 31, .04), 0 14px 34px -24px rgba(16, 51, 31, .35); }
+    .kaca { background: rgba(16, 51, 31, .45); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border-radius: 1rem; padding: .95rem 1.4rem; font-weight: 800; transition: transform .15s, filter .15s, box-shadow .2s, background .2s; min-height: 48px; }
+    .btn:active { transform: scale(.97); }
+    .btn-daftar { background: #E2B13C; color: #17301F; box-shadow: 0 10px 24px -10px rgba(226, 177, 60, .8); } .btn-daftar:hover { filter: brightness(1.05); box-shadow: 0 14px 30px -10px rgba(226, 177, 60, .95); }
+    .btn-wa { background: #25D366; color: #0B2A16; } .btn-wa:hover { filter: brightness(1.05); }
+    .btn-kaca { background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .28); backdrop-filter: blur(6px); } .btn-kaca:hover { background: rgba(255, 255, 255, .2); }
+    .btn-garis { background: #fff; color: #1F5E3B; border: 1.5px solid #C3D9B5; } .btn-garis:hover { border-color: #1F5E3B; }
+    .chip { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; padding: .55rem 1rem; font-weight: 700; font-size: .875rem; transition: background .2s, color .2s, box-shadow .2s; min-height: 40px; white-space: nowrap; }
+    .chip-on { background: #1F5E3B; color: #fff; box-shadow: 0 8px 18px -10px rgba(31, 94, 59, .9); }
+    .chip-off { background: #fff; color: #1F5E3B; border: 1px solid #C3D9B5; } .chip-off:hover { border-color: #1F5E3B; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.4s ease; }
+    .slide.on { opacity: 1; animation: kenburns 9s ease-out both; }
+    @keyframes kenburns { from { transform: scale(1.12) translate3d(1%, 1%, 0); } to { transform: scale(1) translate3d(0, 0, 0); } }
+    .denyut { animation: denyut 2.4s ease-in-out infinite; }
+    @keyframes denyut { 0%, 100% { box-shadow: 0 0 0 0 rgba(226, 177, 60, .55); } 50% { box-shadow: 0 0 0 12px rgba(226, 177, 60, 0); } }
+    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .kata { display: inline-block; animation: kataIn .8s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes kataIn { from { opacity: 0; transform: translateY(.4em); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+    .geser::-webkit-scrollbar { display: none; } .geser { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .mengambang { animation: ambang 6s ease-in-out infinite; } @keyframes ambang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .masonry { columns: 2; column-gap: .75rem; } .masonry > * { break-inside: avoid; margin-bottom: .75rem; }
+    @media (min-width: 768px) { .masonry { columns: 3; column-gap: 1rem; } .masonry > * { margin-bottom: 1rem; } }
+    @media (min-width: 1280px) { .masonry { columns: 4; } }
+    .kilau { position: relative; overflow: hidden; } .kilau::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); transform: translateX(-120%); animation: kilau 3.6s ease-in-out infinite; }
+    @keyframes kilau { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+    .muat { background: linear-gradient(90deg, #E1ECDA 0%, #F1F6EE 50%, #E1ECDA 100%); background-size: 200% 100%; animation: muat 1.4s linear infinite; } @keyframes muat { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+    #pemuat { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; background: #10331F; color: #fff; font-family: system-ui, sans-serif; }
+    #pemuat a, #pemuat button { display: inline-block; border: 0; border-radius: 999px; padding: 12px 24px; background: #E2B13C; color: #17301F; font-weight: 700; text-decoration: none; cursor: pointer; }
+    #pemuat [hidden] { display: none; }
+  </style>
+</head>
+<body class="font-sans text-ink antialiased" x-data="landing()" x-init="init()" @keydown.escape.window="tutupSemua()">
+
+  <div id="pemuat" role="status">
+    <p id="pemuat-teks">Memuat informasi pendaftaran...</p>
+    <div id="pemuat-aksi" hidden>
+      <button type="button" onclick="location.reload()">Coba lagi</button>
+      <a id="pemuat-cadangan" href="#">Buka halaman PSB</a>
+    </div>
+  </div>
+
+  <!-- Navigasi melekat -->
+  <nav class="fixed inset-x-0 top-0 z-40 transition duration-300" :class="nav ? 'translate-y-0 bg-white/90 shadow-[0_8px_30px_-18px_rgba(16,51,31,.5)] backdrop-blur-md' : '-translate-y-full'" aria-label="Navigasi">
+    <div class="wrap flex h-16 items-center justify-between gap-3">
+      <a href="#atas" class="flex min-w-0 items-center gap-2.5" target="_self">
+        <img :src="d.logo" alt="" class="h-9 w-9 shrink-0 rounded-full bg-white object-cover ring-1 ring-padi-100">
+        <span class="truncate font-extrabold">Darul Fallah</span>
+      </a>
+      <div class="hidden items-center gap-1 lg:flex">
+        <template x-for="m in menu()" :key="m[0]"><a :href="'#' + m[0]" target="_self" class="rounded-full px-3.5 py-2 text-sm font-bold text-padi-800 hover:bg-padi-50" x-text="m[1]"></a></template>
+      </div>
+      <div class="flex items-center gap-2">
+        <a :href="urlDaftar" @click="catat('daftar')" class="btn btn-daftar px-4 py-2 text-sm" style="min-height:40px"><i class="fa-solid fa-user-plus"></i><span class="hidden sm:inline" x-text="t.ctaDaftar"></span><span class="sm:hidden">Daftar</span></a>
+        <button type="button" @click="menuBuka = !menuBuka" class="grid h-10 w-10 place-items-center rounded-full text-padi-800 hover:bg-padi-50 lg:hidden" :aria-expanded="menuBuka" aria-label="Menu"><i class="fa-solid" :class="menuBuka ? 'fa-xmark' : 'fa-bars'"></i></button>
+      </div>
+    </div>
+    <div x-show="menuBuka" x-transition.origin.top class="border-t border-padi-100 bg-white lg:hidden" style="display:none">
+      <div class="wrap grid grid-cols-2 gap-2 py-3 sm:grid-cols-3">
+        <template x-for="m in menu()" :key="'m' + m[0]"><a :href="'#' + m[0]" target="_self" @click="menuBuka = false" class="rounded-2xl bg-padi-50 px-4 py-3 text-sm font-bold text-padi-800"><i class="fa-solid mr-2 text-padi-600" :class="m[2]"></i><span x-text="m[1]"></span></a></template>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Pengumuman -->
+  <div x-show="t.pengumumanAktif && t.pengumuman" class="bg-gabah px-4 py-2 text-center text-sm font-bold text-ink" style="display:none">
+    <i class="fa-solid fa-bullhorn mr-1.5"></i><span x-text="t.pengumuman"></span>
+  </div>
+
+  <!-- ===== SAMPUL ===== -->
+  <header id="atas" class="relative isolate overflow-hidden bg-padi-900 text-white">
+    <template x-for="(f, i) in hero" :key="'h' + (f.id || i)">
+      <div class="slide" :class="i === slide && 'on'" :style="f.url || !f.privat ? 'background-image:url(' + srcHero(f) + ')' : ''" aria-hidden="true"></div>
+    </template>
+    <div class="absolute inset-0" :class="hero.length ? 'bg-gradient-to-b from-padi-900/75 via-padi-900/50 to-padi-900/95 lg:bg-gradient-to-r lg:from-padi-900/90 lg:via-padi-900/60 lg:to-padi-900/30' : ''" aria-hidden="true"></div>
+    <div x-show="!hero.length" class="absolute inset-0 terrace opacity-80" aria-hidden="true"></div>
+
+    <div class="wrap relative flex min-h-[92svh] flex-col pb-14 pt-5 lg:min-h-[86vh] lg:pb-20">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex min-w-0 items-center gap-3">
+          <img :src="d.logo" alt="Logo Pesantren Pertanian Darul Fallah" class="h-11 w-11 shrink-0 rounded-full bg-white p-0.5 object-cover sm:h-12 sm:w-12">
+          <div class="min-w-0 leading-tight">
+            <p class="truncate font-extrabold">Pesantren Pertanian Darul Fallah</p>
+            <p class="text-sm text-padi-200">Ciampea, Kabupaten Bogor</p>
+          </div>
+        </div>
+        <div class="hidden items-center gap-2 sm:flex">
+          <button type="button" @click="bagikan()" class="btn btn-kaca px-4 py-2.5 text-sm" style="min-height:44px" aria-label="Bagikan halaman"><i class="fa-solid fa-share-nodes"></i><span class="hidden md:inline">Bagikan</span></button>
+          <a :href="urlWa" @click="catat('wa')" class="btn btn-kaca px-4 py-2.5 text-sm" style="min-height:44px"><i class="fa-brands fa-whatsapp"></i><span x-text="t.ctaWa"></span></a>
+        </div>
+      </div>
+
+      <div class="my-auto grid items-center gap-10 py-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14 xl:gap-20">
+        <div>
+          <p x-show="t.badge" class="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1.5 text-sm font-bold text-gabah ring-1 ring-white/20 backdrop-blur"><i class="fa-solid fa-seedling"></i><span x-text="t.badge"></span></p>
+          <h1 class="judul-besar mt-5 font-extrabold">
+            <template x-for="(w, i) in kataJudul()" :key="i"><span class="kata" :style="'animation-delay:' + (i * 0.06) + 's'" x-text="w + ' '"></span></template>
+          </h1>
+          <p class="mt-5 max-w-2xl text-lg text-padi-100 sm:text-xl" x-text="t.subjudul"></p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a :href="urlDaftar" @click="catat('daftar')" class="btn btn-daftar denyut text-lg"><i class="fa-solid fa-user-plus"></i><span x-text="t.ctaDaftar"></span></a>
+            <a x-show="d.masuk.length" href="#biaya" target="_self" class="btn btn-kaca text-lg" style="display:none"><i class="fa-solid fa-calculator"></i>Cek estimasi biaya</a>
+            <a x-show="!d.masuk.length" :href="urlWa" @click="catat('wa')" class="btn btn-wa text-lg"><i class="fa-brands fa-whatsapp"></i><span x-text="t.ctaWa"></span></a>
+          </div>
+          <div class="mt-7 flex flex-wrap gap-2.5 text-sm">
+            <p x-show="d.jumlahPendaftar" class="inline-flex items-center gap-2 rounded-full bg-black/25 px-3.5 py-2 ring-1 ring-white/15 backdrop-blur" style="display:none">
+              <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-tunas opacity-75"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-tunas"></span></span>
+              <span><b class="tabular" x-text="angka(d.jumlahPendaftar)"></b> calon santri sudah mendaftar</span>
+            </p>
+            <p class="inline-flex items-center gap-2 rounded-full bg-black/25 px-3.5 py-2 ring-1 ring-white/15 backdrop-blur"><i class="fa-solid fa-mobile-screen text-gabah"></i>Daftar dari HP, ±3 menit</p>
+          </div>
+        </div>
+
+        <!-- Kartu penawaran -->
+        <div x-show="d.gelombang || biayaAktif() || masukMulai()" class="kaca mengambang rounded-[1.75rem] p-5 shadow-2xl sm:p-6 lg:justify-self-end lg:w-full lg:max-w-md" style="display:none">
+          <template x-if="biayaAktif()">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-padi-200">Biaya formulir <span x-text="biayaAktif().nama"></span></p>
+              <p class="mt-1 flex flex-wrap items-baseline gap-x-3"><span class="display text-5xl font-extrabold text-gabah" x-text="rp(biayaAktif().biaya)"></span><s x-show="biayaBerikut()" class="text-base text-padi-200" x-text="biayaBerikut() ? rp(biayaBerikut().biaya) : ''"></s></p>
+            </div>
+          </template>
+          <template x-if="masukMulai()">
+            <a href="#biaya" target="_self" class="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3 transition hover:bg-white/15">
+              <span><span class="block text-xs text-padi-200">Estimasi biaya masuk mulai</span><b class="display text-xl tabular" x-text="rp(masukMulai())"></b></span>
+              <i class="fa-solid fa-arrow-down text-gabah"></i>
+            </a>
+          </template>
+          <div x-show="d.gelombang" class="mt-4" style="display:none">
+            <p class="text-sm font-bold text-gabah" x-text="d.gelombang ? d.gelombang.nama + ' berakhir dalam' : ''"></p>
+            <div class="mt-2 grid grid-cols-4 gap-2 text-center">
+              <template x-for="u in sisa()" :key="'hs' + u[1]">
+                <div class="rounded-2xl bg-white/10 py-2.5"><p class="display text-2xl font-extrabold tabular sm:text-3xl" x-text="u[0]"></p><p class="text-[10px] uppercase tracking-wider text-padi-200" x-text="u[1]"></p></div>
+              </template>
+            </div>
+          </div>
+          <a :href="urlDaftar" @click="catat('daftar')" class="btn btn-daftar kilau mt-5 w-full"><i class="fa-solid fa-bolt"></i>Amankan harga hemat</a>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between gap-4">
+        <div x-show="hero.length > 1" class="flex gap-1.5" style="display:none">
+          <template x-for="(f, i) in hero" :key="'t' + i"><button type="button" @click="keSlide(i)" class="h-1.5 rounded-full bg-white/40 transition-all" :class="i === slide ? 'w-8 !bg-gabah' : 'w-3 hover:bg-white/70'" :aria-label="'Foto sampul ' + (i + 1)"></button></template>
+        </div>
+        <a href="#program" target="_self" class="ml-auto hidden items-center gap-2 text-sm font-bold text-padi-100 hover:text-white md:inline-flex">Gulir untuk mengenal kami <i class="fa-solid fa-arrow-down animate-bounce"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pb-36 sm:pb-20">
+
+    <!-- Angka -->
+    <section x-show="d.stat.length" class="wrap reveal relative z-10 -mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" style="display:none" aria-label="Sekilas Darul Fallah">
+      <template x-for="s in d.stat" :key="s.label">
+        <div class="card p-5 text-center sm:p-6">
+          <p class="display text-3xl font-extrabold text-padi-700 sm:text-4xl xl:text-5xl tabular" data-hitung :data-nilai="s.angka" x-text="s.angka"></p>
+          <p class="mt-1 text-sm font-semibold text-gray-600" x-text="s.label"></p>
+        </div>
+      </template>
+    </section>
+
+    <!-- Program -->
+    <section id="program" class="wrap mt-16 sm:mt-24">
+      <p class="reveal text-sm font-extrabold uppercase tracking-wider text-padi-600">Pilihan program</p>
+      <h2 class="judul-bagian reveal mt-2 font-extrabold">Temukan yang paling cocok untuk ananda</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <template x-for="(p, i) in d.program" :key="p.judul">
+          <article class="reveal card group relative flex flex-col overflow-hidden p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl" :style="'transition-delay:' + (i * 0.07) + 's'">
+            <span class="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-padi-50 transition duration-500 group-hover:scale-[2.2]" aria-hidden="true"></span>
+            <span class="relative grid h-12 w-12 place-items-center rounded-2xl bg-padi-700 text-xl text-gabah transition group-hover:rotate-6"><i class="fa-solid" :class="p.icon"></i></span>
+            <h3 class="relative mt-4 text-xl font-extrabold" x-text="p.judul"></h3>
+            <p class="relative mt-2 flex-1 text-sm leading-relaxed text-gray-600" x-text="p.ket"></p>
+            <template x-if="totalProgram(p)">
+              <button type="button" @click="pilihProgram(p)" class="relative mt-4 flex items-center justify-between rounded-2xl bg-[#FFF8E6] px-4 py-3 text-left ring-1 ring-gabah/40 transition hover:ring-gabah">
+                <span><span class="block text-[11px] font-bold uppercase tracking-wider text-[#8A6414]">Estimasi biaya masuk</span><b class="tabular" x-text="rp(totalProgram(p))"></b></span>
+                <i class="fa-solid fa-calculator text-[#B7861A]"></i>
+              </button>
+            </template>
+            <a :href="urlDaftar" @click="catat('daftar')" class="relative mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-padi-700">Daftar program ini <i class="fa-solid fa-arrow-right transition group-hover:translate-x-1"></i></a>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <!-- ===== ESTIMASI BIAYA ===== -->
+    <section id="biaya" class="wrap mt-16 sm:mt-24">
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-gabah via-[#EBC15A] to-[#F3D58B] p-5 text-ink sm:p-8 lg:p-12">
+        <i class="fa-solid fa-wheat-awn pointer-events-none absolute -right-6 -top-6 text-[11rem] text-ink/5" aria-hidden="true"></i>
+        <div class="relative grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+          <div>
+            <p class="text-sm font-extrabold uppercase tracking-wider text-ink/70" x-text="d.masuk.length ? 'Estimasi biaya' : 'Biaya pendaftaran'"></p>
+            <h2 class="judul-bagian mt-2 font-extrabold" x-text="t.hematJudul"></h2>
+            <p class="mt-3 text-base leading-relaxed text-ink/80 sm:text-lg" x-text="t.hematTeks"></p>
+            <ul class="mt-5 space-y-2 text-sm font-semibold">
+              <li><i class="fa-solid fa-circle-check mr-2 text-padi-700"></i>Daftar ulang cukup 50%, sisanya lunas paling lambat Desember 2027</li>
+              <li><i class="fa-solid fa-circle-check mr-2 text-padi-700"></i>Rincian per pos tampil di akun setelah mendaftar</li>
+              <li><i class="fa-solid fa-circle-check mr-2 text-padi-700"></i>Lanjutan dari MTs Darul Fallah bebas biaya sarana</li>
+              <li><i class="fa-solid fa-circle-check mr-2 text-padi-700"></i>Tidak punya Gmail? Panitia membantu di loket</li>
+            </ul>
+            <div x-show="daftarBiaya().length" class="mt-6 rounded-2xl bg-white/60 p-4 ring-1 ring-ink/10" style="display:none">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-ink/70">Biaya formulir pendaftaran</p>
+              <ul class="mt-2 divide-y divide-ink/10 text-sm">
+                <template x-for="b in daftarBiaya()" :key="b.nama">
+                  <li class="flex items-center justify-between gap-3 py-2">
+                    <span class="min-w-0"><b x-text="b.nama"></b><span class="block text-xs text-ink/60" x-text="b.periode"></span></span>
+                    <span class="flex shrink-0 items-center gap-2"><span x-show="b.aktif" class="rounded-full bg-padi-700 px-2 py-0.5 text-[10px] font-bold uppercase text-white">Dibuka</span><b class="tabular" x-text="rp(b.biaya)"></b></span>
+                  </li>
+                </template>
+              </ul>
+              <p x-show="d.biaya && d.biaya.kodeUnik" class="mt-2 text-[11px] leading-snug text-ink/60">Nominal transfer di akun ditambah 3 angka kode unik agar pembayaran mudah dicocokkan.</p>
+            </div>
+          </div>
+
+          <!-- Kalkulator -->
+          <div x-show="d.masuk.length" class="rounded-3xl bg-padi-900 p-5 text-white shadow-2xl sm:p-7" style="display:none">
+            <p class="text-sm font-bold text-padi-200">1. Pilih program</p>
+            <div class="geser -mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist">
+              <template x-for="m in d.masuk" :key="m.kunci">
+                <button type="button" role="tab" :aria-selected="kat === m.kunci" @click="pilihKat(m.kunci)" class="chip" :class="kat === m.kunci ? '!bg-gabah !text-ink' : 'bg-white/10 text-white hover:bg-white/15'" x-text="m.untuk"></button>
+              </template>
+            </div>
+            <template x-if="katAktif() && katAktif().kolom.length > 1">
+              <div>
+                <p class="mt-5 text-sm font-bold text-padi-200">2. Pilih gelombang</p>
+                <div class="mt-2 grid gap-2" :class="katAktif().kolom.length > 2 ? 'grid-cols-3' : 'grid-cols-2'">
+                  <template x-for="(c, i) in katAktif().kolom" :key="c.nama">
+                    <button type="button" @click="pilihGel(i)" class="rounded-2xl px-2 py-2.5 text-center transition" :class="gel === i ? 'bg-white text-ink' : 'bg-white/10 hover:bg-white/15'">
+                      <span class="block text-sm font-extrabold" x-text="c.nama"></span>
+                      <span class="block text-[11px]" :class="gel === i ? 'text-gray-500' : 'text-padi-200'" x-text="c.aktif ? 'Sedang dibuka' : 'Mulai ' + tglPendek(c.mulai)"></span>
+                    </button>
+                  </template>
+                </div>
+              </div>
+            </template>
+            <div class="mt-6 border-t border-white/10 pt-5" aria-live="polite">
+              <p class="text-sm text-padi-200">Estimasi total biaya masuk</p>
+              <p class="display mt-1 text-[2.6rem] font-extrabold leading-none text-gabah tabular sm:text-5xl" x-text="rp(totalTampil)"></p>
+              <p x-show="hemat()" class="mt-3 inline-flex items-center gap-2 rounded-full bg-tunas/20 px-3 py-1.5 text-sm font-bold text-[#CFEA9F]" style="display:none"><i class="fa-solid fa-piggy-bank"></i><span x-text="hemat() ? 'Hemat ' + rp(hemat().selisih) + ' dibanding ' + hemat().nama : ''"></span></p>
+              <div x-show="d.cicil" class="mt-5 grid grid-cols-2 gap-2" style="display:none">
+                <div class="rounded-2xl bg-white/10 p-3.5"><p class="text-[11px] uppercase tracking-wider text-padi-200">Daftar ulang (50%)</p><p class="mt-0.5 text-lg font-extrabold tabular" x-text="rp(dp())"></p></div>
+                <div class="rounded-2xl bg-white/10 p-3.5"><p class="text-[11px] uppercase tracking-wider text-padi-200">Pelunasan (sisa 50%)</p><p class="mt-0.5 text-lg font-extrabold tabular" x-text="rp(sisaLunas())"></p><p class="text-[11px] text-padi-200">paling lambat Desember 2027</p></div>
+              </div>
+              <p class="mt-4 text-xs leading-relaxed text-padi-200">Perkiraan sekali bayar di awal, sudah termasuk biaya formulir. Rincian per pos dan biaya bulanan tampil di akun setelah mendaftar dan memilih jenjang.</p>
+            </div>
+            <div class="mt-5 grid gap-2 sm:grid-cols-2">
+              <a :href="urlDaftar" @click="catat('daftar')" class="btn btn-daftar kilau"><i class="fa-solid fa-user-plus"></i>Daftar &amp; lihat rincian</a>
+              <a :href="urlWa" @click="catat('wa')" class="btn btn-kaca"><i class="fa-brands fa-whatsapp"></i>Tanya biaya</a>
+            </div>
+          </div>
+
+          <!-- Tanpa kalkulator: hitung mundur saja -->
+          <div x-show="!d.masuk.length && d.gelombang" class="self-center rounded-3xl bg-padi-900 p-6 text-white shadow-2xl" style="display:none">
+            <p class="text-sm font-bold text-gabah" x-text="d.gelombang ? d.gelombang.nama + ' berakhir dalam' : ''"></p>
+            <div class="mt-3 grid grid-cols-4 gap-2 text-center">
+              <template x-for="u in sisa()" :key="'b' + u[1]">
+                <div class="rounded-2xl bg-white/10 py-3"><p class="display text-3xl font-extrabold tabular" x-text="u[0]"></p><p class="text-[11px] uppercase tracking-wider text-padi-200" x-text="u[1]"></p></div>
+              </template>
+            </div>
+            <a :href="urlDaftar" @click="catat('daftar')" class="btn btn-daftar mt-5 w-full"><i class="fa-solid fa-user-plus"></i>Amankan biaya hemat</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section id="keunggulan" class="wrap mt-16 sm:mt-24">
+      <p class="reveal text-sm font-extrabold uppercase tracking-wider text-padi-600">Mengapa Darul Fallah</p>
+      <h2 class="judul-bagian reveal mt-2 font-extrabold">Yang ananda dapatkan</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <template x-for="(k, i) in d.keunggulan" :key="k.judul">
+          <div class="reveal card group p-6 transition hover:-translate-y-1" :class="i === 0 && d.keunggulan.length > 3 ? 'lg:col-span-2 lg:row-span-1 bg-padi-800 !border-padi-800 text-white' : ''" :style="'transition-delay:' + (i % 3 * 0.07) + 's'">
+            <span class="grid h-11 w-11 place-items-center rounded-2xl text-xl transition group-hover:scale-110" :class="i === 0 && d.keunggulan.length > 3 ? 'bg-white/10 text-gabah' : 'bg-padi-50 text-padi-700'"><i class="fa-solid" :class="k.icon"></i></span>
+            <h3 class="mt-4 text-lg font-extrabold" x-text="k.judul"></h3>
+            <p class="mt-1.5 text-sm leading-relaxed" :class="i === 0 && d.keunggulan.length > 3 ? 'text-padi-100' : 'text-gray-600'" x-text="k.teks"></p>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- Jadwal harian -->
+    <section id="jadwal" x-show="d.jadwal.length" class="mt-16 sm:mt-24" style="display:none">
+      <div class="wrap">
+        <p class="reveal text-sm font-extrabold uppercase tracking-wider text-padi-600">Keseharian santri</p>
+        <h2 class="judul-bagian reveal mt-2 font-extrabold" x-text="t.jadwalJudul"></h2>
+      </div>
+      <div class="wrap">
+        <ol class="geser -mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0 xl:grid-cols-6">
+          <template x-for="(j, i) in d.jadwal" :key="'j' + i">
+            <li class="reveal card relative w-[62%] shrink-0 snap-start p-5 sm:w-[38%] lg:w-auto" :style="'transition-delay:' + (i % 6 * 0.05) + 's'">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-padi-700 px-3 py-1 text-xs font-extrabold text-gabah tabular"><i class="fa-regular fa-clock"></i><span x-text="j.jam"></span></span>
+              <i class="fa-solid mt-4 block text-2xl text-padi-600" :class="j.icon"></i>
+              <p class="mt-2 font-extrabold leading-snug" x-text="j.kegiatan"></p>
+            </li>
+          </template>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Info lengkap (Pusat informasi) -->
+    <section id="info" x-show="d.artikel.length" class="wrap mt-16 sm:mt-24" style="display:none">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="reveal text-sm font-extrabold uppercase tracking-wider text-padi-600">Info lengkap</p>
+          <h2 class="judul-bagian reveal mt-2 font-extrabold">Yang sering ditanyakan orang tua</h2>
+        </div>
+        <div x-show="katArtikel().length > 1" class="geser -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:justify-end md:px-0" style="display:none">
+          <button type="button" @click="fArt = ''" class="chip" :class="fArt === '' ? 'chip-on' : 'chip-off'">Semua</button>
+          <template x-for="k in katArtikel()" :key="'ka' + k.k"><button type="button" @click="fArt = k.k" class="chip" :class="fArt === k.k ? 'chip-on' : 'chip-off'"><i class="fa-solid" :class="k.i"></i><span x-text="k.n"></span></button></template>
+        </div>
+      </div>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <template x-for="(a, i) in artikelF()" :key="'a' + a.id">
+          <button type="button" @click="bukaArtikel(a)" class="reveal card group flex flex-col overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-2xl" :style="'transition-delay:' + (i % 3 * 0.06) + 's'">
+            <template x-if="a.foto && (a.foto.url || !a.foto.privat)">
+              <span class="block aspect-[16/9] overflow-hidden bg-padi-100"><img :src="a.foto.privat ? a.foto.url : srcFoto(a.foto, 800)" alt="" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105"></span>
+            </template>
+            <span class="flex flex-1 flex-col p-5">
+              <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-padi-600"><i class="fa-solid" :class="ikonKat(a.kategori)"></i><span x-text="namaKat(a.kategori)"></span></span>
+              <span class="mt-2 text-lg font-extrabold leading-snug" x-text="a.judul"></span>
+              <span x-show="a.ringkas" class="mt-1.5 flex-1 text-sm text-gray-600" x-text="a.ringkas"></span>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-padi-700">Baca selengkapnya <i class="fa-solid fa-arrow-right transition group-hover:translate-x-1"></i></span>
+            </span>
+          </button>
+        </template>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" x-show="galeri.length" class="wrap mt-16 sm:mt-24" style="display:none">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="reveal text-sm font-extrabold uppercase tracking-wider text-padi-600">Galeri</p>
+          <h2 class="judul-bagian reveal mt-2 font-extrabold" x-text="t.galeriJudul"></h2>
+        </div>
+        <div x-show="albumList().length > 1" class="geser -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:justify-end md:px-0" style="display:none">
+          <button type="button" @click="album = ''" class="chip" :class="album === '' ? 'chip-on' : 'chip-off'">Semua <span class="opacity-70" x-text="galeri.length"></span></button>
+          <template x-for="a in albumList()" :key="a"><button type="button" @click="album = a" class="chip" :class="album === a ? 'chip-on' : 'chip-off'" x-text="a"></button></template>
+        </div>
+      </div>
+      <div class="masonry mt-8">
+        <template x-for="(f, i) in galeriF()" :key="'g' + (f.id || i)">
+          <button type="button" @click="bukaFoto(i)" class="group relative block w-full overflow-hidden rounded-2xl bg-padi-100" :aria-label="f.ket || 'Lihat foto ' + (i + 1)">
+            <template x-if="f.url || !f.privat">
+              <img :src="srcFoto(f, 800)" :srcset="srcsetFoto(f)" sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" :alt="f.ket || 'Kegiatan santri Darul Fallah'" loading="lazy" decoding="async" class="block w-full transition duration-700 group-hover:scale-105" style="min-height:120px">
+            </template>
+            <template x-if="!f.url && f.privat"><span class="muat block aspect-[4/3] w-full"></span></template>
+            <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition group-hover:opacity-100"></span>
+            <span x-show="f.ket" class="absolute inset-x-0 bottom-0 p-3 text-left text-xs font-semibold text-white drop-shadow sm:text-sm" x-text="f.ket"></span>
+            <span x-show="f.album" class="absolute left-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur" x-text="f.album"></span>
+            <span class="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/85 text-padi-800 opacity-0 transition group-hover:opacity-100"><i class="fa-solid fa-expand text-xs"></i></span>
+          </button>
+        </template>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section id="video" x-show="videoUtama().length || reels().length" class="wrap mt-16 sm:mt-24" style="display:none">
+      <p class="reveal text-sm font-extrabold uppercase tracking-wider text-padi-600">Video</p>
+      <h2 class="judul-bagian reveal mt-2 font-extrabold" x-text="t.videoJudul"></h2>
+
+      <div x-show="videoUtama().length" class="mt-8 grid gap-4 lg:grid-cols-[1.7fr_1fr]" style="display:none">
+        <div class="reveal overflow-hidden rounded-3xl bg-ink shadow-xl" style="aspect-ratio:16/9">
+          <template x-if="vidMain() && putar !== vidMain().id">
+            <button type="button" @click="putarVideo(vidMain().id)" class="group relative h-full w-full" :aria-label="'Putar video ' + (vidMain().judul || '')">
+              <img :src="thumb(vidMain().id, 'hq')" alt="" class="h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105" loading="lazy">
+              <span class="absolute inset-0 grid place-items-center"><span class="grid h-16 w-16 place-items-center rounded-full bg-gabah text-2xl text-ink shadow-2xl transition group-hover:scale-110 sm:h-20 sm:w-20 sm:text-3xl"><i class="fa-solid fa-play ml-1"></i></span></span>
+              <span x-show="vidMain().judul" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-left font-bold text-white sm:p-5 sm:text-lg" x-text="vidMain().judul"></span>
+            </button>
+          </template>
+          <template x-if="vidMain() && putar === vidMain().id">
+            <iframe class="h-full w-full" :src="'https://www.youtube-nocookie.com/embed/' + vidMain().id + '?autoplay=1&rel=0&playsinline=1'" :title="vidMain().judul || 'Video kegiatan Darul Fallah'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </template>
+        </div>
+        <div x-show="videoUtama().length > 1" class="geser -mx-4 flex gap-3 overflow-x-auto px-4 lg:mx-0 lg:max-h-[min(60vh,32rem)] lg:flex-col lg:overflow-y-auto lg:px-0" style="display:none">
+          <template x-for="(v, i) in videoUtama()" :key="'v' + v.id">
+            <button type="button" @click="vidIdx = i; putarVideo(v.id)" class="group flex w-64 shrink-0 gap-3 rounded-2xl p-2 text-left transition lg:w-auto" :class="vidIdx === i ? 'bg-white shadow ring-1 ring-padi-200' : 'hover:bg-white/70'">
+              <span class="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-padi-100 sm:w-36"><img :src="thumb(v.id, 'mq')" alt="" class="h-full w-full object-cover" loading="lazy"><span class="absolute inset-0 grid place-items-center"><i class="fa-solid fa-circle-play text-2xl text-white drop-shadow"></i></span></span>
+              <span class="min-w-0 self-center text-sm font-bold leading-snug line-clamp-3" x-text="v.judul || 'Video ' + (i + 1)"></span>
+            </button>
+          </template>
+        </div>
+      </div>
+
+      <div x-show="reels().length" class="mt-8" style="display:none">
+        <p class="flex items-center gap-2 text-sm font-extrabold text-padi-800"><i class="fa-brands fa-youtube text-red-600"></i>Video singkat</p>
+        <div class="geser -mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
+          <template x-for="(v, i) in reels()" :key="'r' + v.id">
+            <button type="button" @click="bukaReel(v.id)" class="group relative aspect-[9/16] w-[42%] shrink-0 snap-start overflow-hidden rounded-3xl bg-ink sm:w-[28%] md:w-[22%] lg:w-[16%]" :aria-label="'Putar video singkat ' + (v.judul || i + 1)">
+              <img :src="thumb(v.id, 'hq')" alt="" class="h-full w-full scale-[1.35] object-cover transition duration-700 group-hover:scale-[1.45]" loading="lazy">
+              <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10"></span>
+              <span class="absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-full bg-white/20 text-white backdrop-blur"><i class="fa-solid fa-play text-xs"></i></span>
+              <span x-show="v.judul" class="absolute inset-x-0 bottom-0 p-3 text-left text-xs font-bold leading-snug text-white sm:text-sm" x-text="v.judul"></span>
+            </button>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section id="testimoni" x-show="d.testi.length" class="wrap mt-16 sm:mt-24" style="display:none">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="judul-bagian reveal font-extrabold">Kata orang tua &amp; alumni</h2>
+        <div x-show="d.testi.length > 1" class="hidden shrink-0 gap-2 sm:flex" style="display:none">
+          <button type="button" @click="geserTesti(-1)" class="grid h-11 w-11 place-items-center rounded-full bg-white text-padi-800 shadow ring-1 ring-padi-100 hover:ring-padi-500" aria-label="Testimoni sebelumnya"><i class="fa-solid fa-arrow-left"></i></button>
+          <button type="button" @click="geserTesti(1)" class="grid h-11 w-11 place-items-center rounded-full bg-white text-padi-800 shadow ring-1 ring-padi-100 hover:ring-padi-500" aria-label="Testimoni berikutnya"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div x-ref="testi" @mouseenter="jedaTesti = true" @mouseleave="jedaTesti = false" @touchstart.passive="jedaTesti = true" class="geser -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
+        <template x-for="(q, i) in d.testi" :key="'q' + i">
+          <figure class="card flex w-[86%] shrink-0 snap-start flex-col p-6 sm:w-[47%] lg:w-[32%] sm:p-7">
+            <div class="flex items-center justify-between"><i class="fa-solid fa-quote-left text-3xl text-gabah"></i><span class="text-sm text-gabah" aria-hidden="true">★★★★★</span></div>
+            <blockquote class="mt-4 flex-1 text-base leading-relaxed text-gray-700" x-text="q.kutip"></blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span class="display grid h-11 w-11 place-items-center rounded-full bg-padi-700 font-extrabold text-white" x-text="(q.nama || '?').charAt(0)"></span>
+              <span><b class="block" x-text="q.nama"></b><span class="text-sm text-gray-500" x-text="q.peran"></span></span>
+            </figcaption>
+          </figure>
+        </template>
+      </div>
+    </section>
+
+    <!-- Alur -->
+    <section id="alur" class="wrap mt-16 sm:mt-24">
+      <p class="reveal text-sm font-extrabold uppercase tracking-wider text-padi-600">Cara mendaftar</p>
+      <h2 class="judul-bagian reveal mt-2 font-extrabold">Daftar dari HP, 6 langkah</h2>
+      <ol class="relative mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 xl:gap-4">
+        <template x-for="(a, i) in alur" :key="a[0]">
+          <li class="reveal card relative flex gap-4 p-5 xl:flex-col xl:gap-3" :style="'transition-delay:' + (i * 0.06) + 's'">
+            <span class="display grid h-11 w-11 shrink-0 place-items-center rounded-full bg-padi-700 text-lg font-extrabold text-gabah" x-text="i + 1"></span>
+            <div><p class="font-extrabold" x-text="a[0]"></p><p class="mt-0.5 text-sm text-gray-600" x-text="a[1]"></p></div>
+          </li>
+        </template>
+      </ol>
+    </section>
+
+    <!-- Tanya jawab -->
+    <section id="faq" class="wrap mt-16 sm:mt-24">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
+        <div class="lg:sticky lg:top-24 lg:self-start">
+          <p class="reveal text-sm font-extrabold uppercase tracking-wider text-padi-600">Tanya jawab</p>
+          <h2 class="judul-bagian reveal mt-2 font-extrabold">Pertanyaan yang sering diajukan</h2>
+          <p class="reveal mt-3 text-gray-600">Belum terjawab? Panitia siap membantu lewat WhatsApp.</p>
+          <a :href="urlWa" @click="catat('wa')" class="btn btn-wa reveal mt-5"><i class="fa-brands fa-whatsapp"></i><span x-text="t.ctaWa"></span></a>
+        </div>
+        <div>
+          <label x-show="d.faq.length > 5" class="relative block" style="display:none">
+            <span class="sr-only">Cari pertanyaan</span>
+            <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="search" x-model="faqCari" placeholder="Cari, misalnya: pelunasan, Gmail, ujian" class="w-full rounded-2xl border border-padi-100 bg-white py-3.5 pl-11 pr-4 text-base outline-none focus:border-padi-500">
+          </label>
+          <div class="mt-3 space-y-3">
+            <template x-for="(q, i) in faqF()" :key="q.t">
+              <div class="card overflow-hidden">
+                <button type="button" @click="faqBuka = faqBuka === q.t ? '' : q.t" :aria-expanded="faqBuka === q.t" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold">
+                  <span x-text="q.t"></span><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-padi-50 text-padi-700 transition" :class="faqBuka === q.t && 'rotate-45 !bg-padi-700 !text-white'"><i class="fa-solid fa-plus text-sm"></i></span>
+                </button>
+                <p x-show="faqBuka === q.t" x-transition class="px-5 pb-5 text-sm leading-relaxed text-gray-600" x-text="q.j"></p>
+              </div>
+            </template>
+            <p x-show="!faqF().length" class="py-4 text-center text-sm text-gray-500" style="display:none">Tidak ada yang cocok. Tanyakan langsung ke panitia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penutup -->
+    <section class="wrap mt-16 sm:mt-24">
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-padi-800 p-7 text-white sm:p-12 lg:p-16">
+        <div class="absolute inset-0 terrace opacity-60" aria-hidden="true"></div>
+        <div class="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <h2 class="judul-bagian font-extrabold" x-text="t.penutupJudul"></h2>
+            <p class="mt-3 text-padi-100 sm:text-lg" x-text="t.penutupTeks"></p>
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a :href="urlDaftar" @click="catat('daftar')" class="btn btn-daftar denyut"><i class="fa-solid fa-user-plus"></i><span x-text="t.ctaDaftar"></span></a>
+              <a :href="urlWa" @click="catat('wa')" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i><span x-text="t.ctaWa"></span></a>
+            </div>
+          </div>
+          <div class="rounded-3xl bg-white/10 p-5 ring-1 ring-white/15 sm:p-6">
+            <p class="font-extrabold"><i class="fa-solid fa-share-nodes mr-2 text-gabah"></i>Kenal keluarga yang sedang mencari pesantren?</p>
+            <p class="mt-1 text-sm text-padi-100">Bagikan halaman ini ke grup WhatsApp keluarga atau pengajian.</p>
+            <div class="mt-4 grid grid-cols-2 gap-2">
+              <button type="button" @click="bagikan()" class="btn btn-kaca text-sm"><i class="fa-solid fa-share-nodes"></i>Bagikan</button>
+              <button type="button" @click="salinTautan()" class="btn btn-kaca text-sm"><i class="fa-regular" :class="tersalin ? 'fa-circle-check' : 'fa-copy'"></i><span x-text="tersalin ? 'Tersalin' : 'Salin tautan'"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mt-8 text-center text-xs text-gray-500">Pesantren Pertanian Darul Fallah · Ciampea, Kabupaten Bogor, Jawa Barat</p>
+      <p class="mt-2 text-center text-[11px] text-gray-500">Situs ini memakai cookie Meta Pixel untuk mengukur kunjungan dan iklan.</p>
+    </section>
+  </main>
+
+  <!-- WhatsApp mengambang (tablet ke atas) -->
+  <a :href="urlWa" @click="catat('wa')" class="fixed bottom-6 right-6 z-30 hidden h-14 items-center gap-2 rounded-full bg-[#25D366] pl-4 pr-5 font-extrabold text-[#0B2A16] shadow-2xl transition hover:scale-105 sm:inline-flex" :class="nav ? 'opacity-100' : 'pointer-events-none opacity-0'" aria-label="Chat WhatsApp panitia"><i class="fa-brands fa-whatsapp text-2xl"></i><span class="hidden md:inline" x-text="t.ctaWa"></span></a>
+
+  <!-- Bilah ajakan HP -->
+  <div class="fixed inset-x-0 bottom-0 z-30 border-t border-padi-100 bg-white/95 px-4 pt-3 backdrop-blur transition-transform sm:hidden" :class="nav ? '' : 'translate-y-full'" style="padding-bottom:max(12px, env(safe-area-inset-bottom))">
+    <p x-show="d.gelombang" class="mb-2 text-center text-xs font-semibold text-gray-600" style="display:none"><i class="fa-regular fa-clock mr-1 text-[#B7861A]"></i><span x-text="d.gelombang ? d.gelombang.nama + (biayaAktif() ? ' ' + rp(biayaAktif().biaya) : '') + ' · berakhir ' + hitungMundur() : ''"></span></p>
+    <div class="grid grid-cols-[auto_1fr_1.5fr] gap-2">
+      <button type="button" @click="bagikan()" class="btn btn-garis px-3 py-3" aria-label="Bagikan"><i class="fa-solid fa-share-nodes"></i></button>
+      <a :href="urlWa" @click="catat('wa')" class="btn btn-wa py-3 text-sm"><i class="fa-brands fa-whatsapp"></i>Tanya</a>
+      <a :href="urlDaftar" @click="catat('daftar')" class="btn btn-daftar py-3 text-sm"><i class="fa-solid fa-user-plus"></i>Daftar</a>
+    </div>
+  </div>
+
+  <!-- Penampil foto: geser kiri/kanan, panah, tombol keyboard -->
+  <div x-show="lihat > -1" x-transition.opacity class="fixed inset-0 z-50 flex flex-col bg-black/95" @keydown.arrow-right.window="lihat > -1 && fotoGeser(1)" @keydown.arrow-left.window="lihat > -1 && fotoGeser(-1)" style="display:none" role="dialog" aria-modal="true" aria-label="Penampil foto">
+    <div class="flex items-center justify-between px-4 py-3 text-white" style="padding-top:max(12px, env(safe-area-inset-top))">
+      <span class="text-sm font-bold tabular" x-text="(lihat + 1) + ' / ' + galeriF().length"></span>
+      <button type="button" @click="lihat = -1" class="grid h-11 w-11 place-items-center rounded-full bg-white/15" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="relative flex flex-1 items-center justify-center overflow-hidden px-2 sm:px-16" @click.self="lihat = -1" @touchstart.passive="sentuh($event)" @touchend="lepas($event)">
+      <template x-if="lihat > -1 && fotoLihat()">
+        <figure class="flex max-h-full flex-col items-center">
+          <img :src="srcFoto(fotoLihat(), 1600)" :alt="fotoLihat().ket || 'Foto kegiatan'" class="max-h-[74svh] w-auto max-w-full select-none rounded-xl object-contain" draggable="false">
+          <figcaption x-show="fotoLihat().ket" class="mt-3 max-w-2xl px-4 text-center text-sm text-white/85" x-text="fotoLihat().ket"></figcaption>
+        </figure>
+      </template>
+      <button type="button" x-show="galeriF().length > 1" @click="fotoGeser(-1)" class="absolute left-3 hidden h-12 w-12 place-items-center rounded-full bg-white/15 text-white hover:bg-white/25 sm:grid" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+      <button type="button" x-show="galeriF().length > 1" @click="fotoGeser(1)" class="absolute right-3 hidden h-12 w-12 place-items-center rounded-full bg-white/15 text-white hover:bg-white/25 sm:grid" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div x-show="galeriF().length > 1" class="geser flex justify-start gap-2 overflow-x-auto px-4 py-3 md:justify-center" style="padding-bottom:max(12px, env(safe-area-inset-bottom))">
+      <template x-for="(f, i) in galeriF()" :key="'th' + (f.id || i)">
+        <button type="button" @click="lihat = i" class="h-14 w-14 shrink-0 overflow-hidden rounded-lg transition sm:h-16 sm:w-16" :class="i === lihat ? 'ring-2 ring-gabah' : 'opacity-50 hover:opacity-90'" :aria-label="'Foto ' + (i + 1)">
+          <img x-show="f.url || !f.privat" :src="srcFoto(f, 200)" alt="" class="h-full w-full object-cover" loading="lazy">
+        </button>
+      </template>
+    </div>
+  </div>
+
+  <!-- Pemutar video singkat -->
+  <div x-show="reel" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4" @click.self="reel = ''" style="display:none" role="dialog" aria-modal="true" aria-label="Video singkat">
+    <template x-if="reel">
+      <div class="aspect-[9/16] h-[min(86svh,calc((100vw-2rem)*16/9))] overflow-hidden rounded-3xl bg-black">
+        <iframe class="h-full w-full" :src="'https://www.youtube-nocookie.com/embed/' + reel + '?autoplay=1&rel=0&playsinline=1&loop=1&playlist=' + reel" title="Video singkat Darul Fallah" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+    </template>
+    <button type="button" @click="reel = ''" class="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <!-- Pembaca artikel -->
+  <div x-show="art" x-transition.opacity class="fixed inset-0 z-50 flex items-end justify-center bg-ink/70 sm:items-center sm:p-6" @click.self="art = null" style="display:none" role="dialog" aria-modal="true" aria-label="Artikel informasi">
+    <template x-if="art">
+      <article class="flex max-h-[92svh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[2rem] bg-white shadow-2xl sm:rounded-[2rem]">
+        <div class="relative shrink-0">
+          <template x-if="art.foto && art.foto.url || art.foto && !art.foto.privat"><img :src="art.foto.privat ? art.foto.url : srcFoto(art.foto, 1200)" alt="" class="aspect-[16/7] w-full object-cover"></template>
+          <button type="button" @click="art = null" class="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white/90 text-ink shadow" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="overflow-y-auto p-6 sm:p-8">
+          <p class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-padi-600"><i class="fa-solid" :class="ikonKat(art.kategori)"></i><span x-text="namaKat(art.kategori)"></span></p>
+          <h3 class="mt-2 pr-10 text-2xl font-extrabold sm:text-3xl" x-text="art.judul"></h3>
+          <p x-show="art.ringkas" class="mt-2 text-gray-600" x-text="art.ringkas"></p>
+          <div class="mt-4 text-[15px] leading-relaxed text-gray-700">
+            <template x-for="(bk, j) in blok(art.isi)" :key="'b' + j">
+              <div>
+                <p x-show="bk.t === 'h'" class="mt-5 text-lg font-extrabold text-ink" x-text="bk.x"></p>
+                <p x-show="bk.t === 'p'" class="mt-3 whitespace-pre-line" x-text="bk.x"></p>
+                <ul x-show="bk.t === 'ul'" class="mt-3 space-y-2"><template x-for="(li, n) in bk.items || []" :key="n"><li class="flex gap-2.5"><i class="fa-solid fa-circle-check mt-1 text-sm text-padi-600"></i><span x-text="li"></span></li></template></ul>
+              </div>
+            </template>
+          </div>
+          <div class="mt-6 flex flex-col gap-2 sm:flex-row">
+            <a x-show="art.tautan" :href="art.tautan" target="_blank" rel="noopener" class="btn btn-garis"><i class="fa-solid fa-arrow-up-right-from-square"></i><span x-text="art.labelTautan || 'Buka tautan'"></span></a>
+            <a :href="urlDaftar" @click="catat('daftar')" class="btn btn-daftar"><i class="fa-solid fa-user-plus"></i><span x-text="t.ctaDaftar"></span></a>
+          </div>
+        </div>
+      </article>
+    </template>
+  </div>
+
+  <!-- Notifikasi kecil -->
+  <div x-show="pesan" x-transition class="fixed inset-x-0 bottom-28 z-50 flex justify-center px-4 sm:bottom-8" style="display:none"><p class="rounded-full bg-ink px-5 py-3 text-sm font-bold text-white shadow-2xl" x-text="pesan"></p></div>
+
+  <script>
+    document.documentElement.classList.add('js');
+    function landing() {
+      const D = Object.assign({ teks: {}, program: [], stat: [], keunggulan: [], testi: [], faq: [], foto: [], videos: [], jadwal: [], masuk: [], cicil: false, artikel: [], kategoriInfo: [] }, window.LP || {});
+      const KODE = D.kode || 'web';
+      const CDN = 'https://lh3.googleusercontent.com/d/';
+      return {
+        d: D, t: D.teks,
+        urlDaftar: D.psbUrl + '?daftar=1&ref=' + encodeURIComponent(KODE),
+        urlWa: D.psbUrl + '?wa=' + encodeURIComponent(KODE),
+        urlHalaman: D.psbUrl + '?lp=' + encodeURIComponent(KODE),
+        hero: D.foto.filter(f => f.hero), galeri: D.foto,
+        slide: 0, sekarang: Date.now(), nav: false, menuBuka: false,
+        album: '', lihat: -1, sentuhX: 0,
+        putar: '', vidIdx: 0, reel: '',
+        jedaTesti: false, faqCari: '', faqBuka: (D.faq[0] || {}).t || '',
+        kat: '', gel: 0, totalTampil: 0, sudahBiaya: false,
+        pesan: '', tersalin: false, art: null, fArt: '',
+        alur: [
+          ['Buat akun', 'Nama calon santri, Gmail orang tua, dan password.'],
+          ['Isi biodata', 'Pilih jenjang, lalu isi data anak dan orang tua.'],
+          ['Unggah Kartu Keluarga', 'Foto KK yang jelas langsung dari HP.'],
+          ['Bayar biaya formulir', 'Nominal pasti tampil di akun Anda.'],
+          ['Ujian CBT', 'Online dari HP, cukup satu kali.'],
+          ['Pengumuman & daftar ulang', 'Hasil tampil di akun, lalu daftar ulang bersama panitia.']
+        ],
+
+        init() {
+          this.catatLihat();
+          this.muatFotoPrivat();
+          if (D.masuk.length) { this.kat = D.masuk[0].kunci; this.gel = this.gelAwal(); this.totalTampil = this.total(); }
+          if (this.hero.length > 1) this.putarSlide();
+          setInterval(() => { this.sekarang = Date.now(); }, 1000);
+          const gulir = () => { this.nav = window.scrollY > Math.min(520, window.innerHeight * 0.6); };
+          window.addEventListener('scroll', gulir, { passive: true });
+          gulir();
+          this.$watch('kat', () => this.animasiTotal());
+          this.$watch('gel', () => this.animasiTotal());
+          this.$watch('album', () => { this.lihat = -1; });
+          this.$watch('lihat', v => { document.body.style.overflow = v > -1 || this.reel ? 'hidden' : ''; });
+          this.$watch('reel', v => { document.body.style.overflow = v || this.lihat > -1 ? 'hidden' : ''; });
+          this.$watch('art', v => { document.body.style.overflow = v || this.reel || this.lihat > -1 ? 'hidden' : ''; });
+          if (D.testi.length > 1) setInterval(() => { if (!this.jedaTesti && !document.hidden) this.geserTesti(1, true); }, 6500);
+          this.$nextTick(() => this.siapkanReveal());
+        },
+        tutupSemua() { this.lihat = -1; this.reel = ''; this.menuBuka = false; this.art = null; },
+        menu() {
+          const M = [['program', 'Program', 'fa-layer-group']];
+          if (D.masuk.length || this.daftarBiaya().length) M.push(['biaya', 'Biaya', 'fa-calculator']);
+          if (D.jadwal.length) M.push(['jadwal', 'Keseharian', 'fa-clock']);
+          if (D.artikel.length) M.push(['info', 'Info lengkap', 'fa-newspaper']);
+          if (this.galeri.length) M.push(['galeri', 'Galeri', 'fa-images']);
+          if (D.videos.length) M.push(['video', 'Video', 'fa-circle-play']);
+          M.push(['alur', 'Cara daftar', 'fa-list-ol'], ['faq', 'Tanya jawab', 'fa-circle-question']);
+          return M;
+        },
+
+        // ---------- Sampul ----------
+        putarSlide() {
+          clearInterval(this._slide);
+          this._slide = setInterval(() => { if (!document.hidden) this.slide = (this.slide + 1) % this.hero.length; }, 6000);
+        },
+        keSlide(i) { this.slide = i; this.putarSlide(); },
+        srcHero(f) {
+          if (f.privat) return f.url;
+          const w = window.innerWidth * (window.devicePixelRatio || 1);
+          return CDN + f.id + '=w' + (w > 2200 ? 2400 : w > 1400 ? 1920 : w > 900 ? 1400 : 1000);
+        },
+        kataJudul() { return String(this.t.judul || '').split(/\s+/).filter(Boolean); },
+
+        // ---------- Foto ----------
+        srcFoto(f, w) { return f.privat ? f.url : CDN + f.id + '=w' + w; },
+        srcsetFoto(f) { return f.privat ? '' : [400, 800, 1200].map(w => CDN + f.id + '=w' + w + ' ' + w + 'w').join(', '); },
+        albumList() { return [...new Set(this.galeri.map(f => f.album).filter(Boolean))]; },
+        galeriF() { return this.album ? this.galeri.filter(f => f.album === this.album) : this.galeri; },
+        fotoLihat() { return this.galeriF()[this.lihat]; },
+        bukaFoto(i) { this.lihat = i; },
+        fotoGeser(n) { const L = this.galeriF().length; if (L) this.lihat = (this.lihat + n + L) % L; },
+        sentuh(e) { this.sentuhX = e.changedTouches[0].clientX; },
+        lepas(e) { const dx = e.changedTouches[0].clientX - this.sentuhX; if (Math.abs(dx) > 45) this.fotoGeser(dx < 0 ? 1 : -1); },
+        // Foto yang tidak bisa dibagikan publik dimuat lewat aplikasi, sampul lebih dulu
+        muatFotoPrivat() {
+          // lewat this.galeri agar perubahan terbaca oleh Alpine
+          const antre = this.galeri.filter(f => f.privat && !f.url).sort((a, b) => (b.hero ? 1 : 0) - (a.hero ? 1 : 0));
+          const ambil = () => {
+            const f = antre.shift();
+            if (!f) return;
+            panggilApi({ api: 'foto', id: f.id, kode: KODE })
+              .then(r => { if (r && r.success) { f.url = r.data; f.kecil = r.data; } })
+              .catch(() => {})
+              .finally(ambil);
+          };
+          ambil(); ambil();
+        },
+
+        // ---------- Info lengkap ----------
+        katArtikel() { const ada = new Set(D.artikel.map(a => a.kategori)); return D.kategoriInfo.filter(k => ada.has(k.k)); },
+        artikelF() { return this.fArt ? D.artikel.filter(a => a.kategori === this.fArt) : D.artikel; },
+        namaKat(k) { const x = D.kategoriInfo.find(c => c.k === k); return x ? x.n : 'Informasi'; },
+        ikonKat(k) { const x = D.kategoriInfo.find(c => c.k === k); return x ? x.i : 'fa-circle-info'; },
+        bukaArtikel(a) {
+          this.art = a;
+          const f = this.art.foto;
+          if (f && f.privat && !f.url) {
+            panggilApi({ api: 'foto', id: f.id, kode: KODE }).then(r => { if (r && r.success) f.url = r.data; }).catch(() => {});
+          }
+        },
+        blok(isi) {
+          const out = [];
+          String(isi || '').split('\n').forEach(baris => {
+            const t = baris.trim(), akhir = out[out.length - 1];
+            if (!t) { out.push({ t: 'sela' }); return; }
+            if (/^##\s+/.test(t)) { out.push({ t: 'h', x: t.replace(/^##\s+/, '') }); return; }
+            if (/^[-*•]\s+/.test(t)) { const x = t.replace(/^[-*•]\s+/, ''); if (akhir && akhir.t === 'ul') akhir.items.push(x); else out.push({ t: 'ul', items: [x] }); return; }
+            if (akhir && akhir.t === 'p') akhir.x += '\n' + t; else out.push({ t: 'p', x: t });
+          });
+          return out.filter(b => b.t !== 'sela');
+        },
+
+        // ---------- Video ----------
+        videoUtama() { return D.videos.filter(v => !v.shorts); },
+        reels() { return D.videos.filter(v => v.shorts); },
+        vidMain() { return this.videoUtama()[this.vidIdx] || null; },
+        thumb(id, q) { return 'https://i.ytimg.com/vi/' + id + '/' + q + 'default.jpg'; },
+        putarVideo(id) { this.putar = id; this.catat('video'); },
+        bukaReel(id) { this.reel = id; this.catat('video'); },
+
+        // ---------- Testimoni ----------
+        geserTesti(n, otomatis) {
+          const el = this.$refs.testi;
+          if (!el || !el.firstElementChild) return;
+          const lebar = el.querySelector('figure') ? el.querySelector('figure').offsetWidth + 16 : el.clientWidth;
+          const ujung = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+          if (n > 0 && ujung) el.scrollTo({ left: 0, behavior: otomatis ? 'smooth' : 'smooth' });
+          else el.scrollBy({ left: n * lebar, behavior: 'smooth' });
+        },
+
+        // ---------- Tanya jawab ----------
+        faqF() {
+          const q = this.faqCari.trim().toLowerCase();
+          return q ? D.faq.filter(f => (f.t + ' ' + f.j).toLowerCase().includes(q)) : D.faq;
+        },
+
+        // ---------- Biaya ----------
+        rp(n) { return 'Rp' + Math.round(Number(n || 0)).toLocaleString('id-ID'); },
+        angka(n) { return Number(n || 0).toLocaleString('id-ID'); },
+        tglPendek(iso) {
+          const B = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+          const p = String(iso || '').split('-');
+          return p.length === 3 ? Number(p[2]) + ' ' + B[Number(p[1]) - 1] + ' ' + p[0] : '';
+        },
+        biayaAktif() { return ((D.biaya && D.biaya.gelombang) || []).find(g => g.aktif) || null; },
+        biayaBerikut() {
+          const L = (D.biaya && D.biaya.gelombang) || [], a = this.biayaAktif();
+          return a ? L.find(g => g.mulai > a.selesai && g.biaya > a.biaya) || null : null;
+        },
+        daftarBiaya() {
+          const B = D.biaya || {};
+          const L = (B.gelombang || []).map(g => ({ nama: g.nama, biaya: g.biaya, aktif: g.aktif, periode: this.tglPendek(g.mulai) + ' – ' + this.tglPendek(g.selesai) }));
+          if (B.tahfidz) L.push({ nama: 'Takhosus Tahfidz (MTs & MA)', biaya: B.tahfidz, aktif: false, periode: 'Biaya tetap, tanpa gelombang' });
+          return L;
+        },
+        katAktif() { return D.masuk.find(m => m.kunci === this.kat) || null; },
+        gelAwal(k) {
+          const m = k ? D.masuk.find(x => x.kunci === k) : this.katAktif();
+          const i = m ? m.kolom.findIndex(c => c.aktif) : 0;
+          return i < 0 ? 0 : i;
+        },
+        total() { const m = this.katAktif(); return m && m.kolom[this.gel] ? m.kolom[this.gel].total : 0; },
+        pilihKat(k) { this.gel = this.gelAwal(k); this.kat = k; this.tandaiBiaya(); },
+        pilihGel(i) { this.gel = i; this.tandaiBiaya(); },
+        pilihProgram(p) {
+          if (!p.kategori || !D.masuk.some(m => m.kunci === p.kategori)) return;
+          this.pilihKat(p.kategori);
+          document.getElementById('biaya').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        },
+        totalProgram(p) {
+          const m = D.masuk.find(x => x.kunci === p.kategori);
+          if (!m) return 0;
+          const c = m.kolom.find(x => x.aktif) || m.kolom[0];
+          return c ? c.total : 0;
+        },
+        masukMulai() {
+          const L = D.masuk.map(m => (m.kolom.find(c => c.aktif) || m.kolom[0] || {}).total || 0).filter(Boolean);
+          return L.length ? Math.min(...L) : 0;
+        },
+        hemat() {
+          const m = this.katAktif();
+          if (!m) return null;
+          const c = m.kolom[this.gel], lain = m.kolom.slice(this.gel + 1).find(x => x.total > (c ? c.total : 0));
+          return c && lain ? { nama: lain.nama, selisih: lain.total - c.total } : null;
+        },
+        dp() { return Math.ceil(this.total() * 0.5 / 1000) * 1000; },
+        sisaLunas() { return Math.max(0, this.total() - this.dp()); },
+        animasiTotal() {
+          const awal = this.totalTampil, akhir = this.total(), t0 = performance.now(), lama = 650;
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.totalTampil = akhir; return; }
+          cancelAnimationFrame(this._raf);
+          const langkah = t => {
+            const p = Math.min(1, (t - t0) / lama), e = 1 - Math.pow(1 - p, 3);
+            this.totalTampil = Math.round(awal + (akhir - awal) * e);
+            if (p < 1) this._raf = requestAnimationFrame(langkah);
+          };
+          this._raf = requestAnimationFrame(langkah);
+        },
+        tandaiBiaya() { if (!this.sudahBiaya) { this.sudahBiaya = true; this.catat('biaya'); } },
+
+        // ---------- Hitung mundur ----------
+        sisaMs() {
+          if (!D.gelombang) return 0;
+          return Math.max(0, new Date(D.gelombang.selesai + 'T23:59:59+07:00').getTime() - this.sekarang);
+        },
+        sisa() {
+          const ms = this.sisaMs(), dd = Math.floor(ms / 864e5), jj = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4), ss = Math.floor(ms % 6e4 / 1e3);
+          const p = n => String(n).padStart(2, '0');
+          return [[dd, 'hari'], [p(jj), 'jam'], [p(mm), 'menit'], [p(ss), 'detik']];
+        },
+        hitungMundur() {
+          const s = this.sisa();
+          return s[0][0] > 0 ? s[0][0] + ' hari ' + s[1][0] + ' jam' : s[1][0] + ':' + s[2][0] + ':' + s[3][0];
+        },
+
+        // ---------- Bagikan ----------
+        async bagikan() {
+          const teks = 'Penerimaan Santri Baru Pesantren Pertanian Darul Fallah. Daftar online dari HP:';
+          this.catat('bagikan');
+          try {
+            if (navigator.share) { await navigator.share({ title: document.title, text: teks, url: this.urlHalaman }); return; }
+          } catch (e) { if (e && e.name === 'AbortError') return; }
+          window.open('https://wa.me/?text=' + encodeURIComponent(teks + ' ' + this.urlHalaman), '_blank', 'noopener');
+        },
+        async salinTautan() {
+          try { await navigator.clipboard.writeText(this.urlHalaman); }
+          catch (e) {
+            const ta = document.createElement('textarea'); ta.value = this.urlHalaman; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (er) { /* abaikan */ } ta.remove();
+          }
+          this.tersalin = true; this.kabar('Tautan disalin');
+          setTimeout(() => { this.tersalin = false; }, 2200);
+        },
+        kabar(m) { this.pesan = m; clearTimeout(this._pesan); this._pesan = setTimeout(() => { this.pesan = ''; }, 2200); },
+
+        // ---------- Animasi gulir ----------
+        siapkanReveal() {
+          const el = document.querySelectorAll('.reveal');
+          const angka = document.querySelectorAll('[data-hitung]');
+          if (!('IntersectionObserver' in window)) { el.forEach(e => e.classList.add('in')); return; }
+          const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+          el.forEach(e => io.observe(e));
+          const ih = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { this.hitungNaik(e.target); ih.unobserve(e.target); } }), { threshold: 0.6 });
+          angka.forEach(e => ih.observe(e));
+          setTimeout(() => el.forEach(e => e.classList.add('in')), 2500);
+        },
+        // "1.200+" → 0 … 1.200+, hanya untuk teks yang diawali angka
+        hitungNaik(el) {
+          const asli = el.dataset.nilai || el.textContent, m = asli.match(/^(\D*)(\d[\d.]*)(.*)$/);
+          if (!m || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const target = Number(m[2].replace(/\./g, '')), pakaiTitik = m[2].includes('.'), t0 = performance.now();
+          if (!isFinite(target) || target < 10 || /^(19|20)\d\d$/.test(m[2])) return; // tahun tidak dianimasikan
+          const langkah = t => {
+            const p = Math.min(1, (t - t0) / 1200), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            el.textContent = m[1] + (pakaiTitik ? v.toLocaleString('id-ID') : v) + m[3];
+            if (p < 1) requestAnimationFrame(langkah); else el.textContent = asli;
+          };
+          requestAnimationFrame(langkah);
+        },
+
+        // ---------- Statistik kunjungan ----------
+        catatLihat() {
+          try {
+            const k = 'lp_lihat_' + KODE, t = Number(localStorage.getItem(k) || 0);
+            if (Date.now() - t < 30 * 60 * 1000) return;
+            localStorage.setItem(k, String(Date.now()));
+          } catch (e) { /* tetap dicatat */ }
+          this.catat('lihat');
+        },
+        catat(aksi) {
+          if (window.fbq) {
+            if (aksi === 'daftar') fbq('trackCustom', 'KlikDaftar');
+            if (aksi === 'wa') fbq('track', 'Contact');
+          }
+          if (!location.hostname.endsWith('github.io')) return;
+          const hp = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'HP' : 'Komputer';
+          fetch(alamatApi({ api: 'catat', kode: KODE, aksi, hp }), { mode: 'no-cors', keepalive: true, cache: 'no-store' }).catch(() => {});
+        }
+      };
+    }
+
+    // ---------- Sambungan ke Apps Script ----------
+    function alamatApi(p) { return API_URL + '?' + new URLSearchParams(p); }
+    async function panggilApi(p) {
+      const batas = new AbortController(), t = setTimeout(() => batas.abort(), 25000);
+      try {
+        const r = await fetch(alamatApi(p), { signal: batas.signal, cache: 'no-store' });
+        return await r.json();
+      } finally { clearTimeout(t); }
+    }
+
+    // Ambil data dulu, baru jalankan Alpine
+    (async () => {
+      // Sumber iklan bisa dibedakan, mis. ...github.io/nama-repo/?ref=metaads
+      const ref = new URLSearchParams(location.search).get('ref') || '';
+      const kode = /^[A-Za-z0-9_-]{1,40}$/.test(ref) ? ref : 'web';
+      const gagal = () => {
+        document.getElementById('pemuat-teks').textContent = 'Informasi belum berhasil dimuat.';
+        document.getElementById('pemuat-cadangan').href = alamatApi({ lp: kode });
+        document.getElementById('pemuat-aksi').hidden = false;
+      };
+      try {
+        const hasil = await panggilApi({ api: 'data', kode });
+        if (!hasil || !hasil.success) throw new Error((hasil && hasil.pesan) || 'Data kosong');
+        window.LP = Object.assign({ psbUrl: API_URL }, hasil.data);
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js';
+        s.onload = () => document.getElementById('pemuat').remove();
+        s.onerror = gagal;
+        document.body.appendChild(s);
+      } catch (e) { console.error(e); gagal(); }
+    })();
+  </script>
+</body>
+</html>
