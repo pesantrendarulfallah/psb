@@ -228,17 +228,23 @@ fbq('init','1158731133309028');fbq('track','PageView');
 <script>
 (function(){
   var WA='6285693508193';
-  var APP='https://script.google.com/macros/s/AKfycbyS9xx8QRfZNGubsqsU2NFB735y4mP0o8tXz67o9-sowdedjT0Dx4rtMPNHKUjpbLsobQ/exec?daftar=1&ref=web';
+  var APP='https://script.google.com/macros/s/AKfycbyS9xx8QRfZNGubsqsU2NFB735y4mP0o8tXz67o9-sowdedjT0Dx4rtMPNHKUjpbLsobQ/exec';
   var q=new URLSearchParams(location.search), src=q.get('utm_content')||q.get('utm_campaign')||'';
+  // Kode sumber untuk Tracker iklan di dashboard PSB (tanpa data pribadi pengunjung)
+  var KODE=src.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)||'web';
+  function catat(aksi){
+    try{ fetch(APP+'?api=catat&kode='+KODE+'&aksi='+aksi+'&hp='+(/Mobi|Android|iPhone/i.test(navigator.userAgent)?'HP':'PC'),{mode:'no-cors',keepalive:true}).catch(function(){}); }catch(e){}
+  }
+  try{ if(!sessionStorage.getItem('lihat_'+KODE)){ sessionStorage.setItem('lihat_'+KODE,'1'); catat('lihat'); } }catch(e){ catat('lihat'); }
   document.querySelectorAll('[data-wa]').forEach(function(a){
     var t=a.getAttribute('data-wa')+(src?' (kode iklan: '+src+')':'');
     a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
     a.target='_blank'; a.rel='noopener';
-    a.addEventListener('click',function(){ if(window.fbq) fbq('track','Contact'); });
+    a.addEventListener('click',function(){ catat('wa'); if(window.fbq) fbq('track','Contact'); });
   });
   document.querySelectorAll('[data-daftar]').forEach(function(a){
-    a.href=APP+(src?'&utm='+encodeURIComponent(src):'');
-    a.addEventListener('click',function(){ if(window.fbq) fbq('track','Lead'); });
+    a.href=APP+'?daftar=1&ref='+KODE;
+    a.addEventListener('click',function(){ catat('daftar'); if(window.fbq) fbq('track','Lead'); });
   });
   var end=new Date('2027-01-31T23:59:59+07:00').getTime();
   function tick(){var t=Math.max(0,end-Date.now());
